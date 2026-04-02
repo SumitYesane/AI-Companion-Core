@@ -14,3 +14,36 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Sends a message to the AI model and returns a response
+ * @summary Send a chat message
+ */
+export const SendMessageBody = zod.object({
+  message: zod.string().describe("The user's message"),
+  sessionId: zod
+    .string()
+    .optional()
+    .describe("Optional session ID for conversation continuity"),
+});
+
+export const SendMessageResponse = zod.object({
+  response: zod.string().describe("The AI's response"),
+  sessionId: zod.string().describe("Session ID for conversation continuity"),
+});
+
+/**
+ * Returns list of chat sessions
+ * @summary Get chat history sessions
+ */
+export const GetChatHistoryResponse = zod.object({
+  sessions: zod.array(
+    zod.object({
+      id: zod.string(),
+      title: zod.string(),
+      createdAt: zod.coerce.date(),
+      updatedAt: zod.coerce.date(),
+      messageCount: zod.number(),
+    }),
+  ),
+});

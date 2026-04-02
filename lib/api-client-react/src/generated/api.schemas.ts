@@ -8,3 +8,33 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ChatRequest {
+  /** The user's message */
+  message: string;
+  /** Optional session ID for conversation continuity */
+  sessionId?: string;
+}
+
+export interface ChatResponse {
+  /** The AI's response */
+  response: string;
+  /** Session ID for conversation continuity */
+  sessionId: string;
+}
+
+export interface ChatSession {
+  id: string;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+  messageCount: number;
+}
+
+export interface ChatHistoryResponse {
+  sessions: ChatSession[];
+}
+
+export interface ErrorResponse {
+  detail: string;
+}
